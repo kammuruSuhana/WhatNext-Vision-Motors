@@ -1,0 +1,7 @@
+global class VehicleOrderBatch implements Database.Batchable<sObject> {
+ 
+    global Database.QueryLocator start(Database.BatchableContext bc) {
+        return Database.getQueryLocator([
+            SELECT Id, Status__c, Vehicle__c FROM Vehicle_Order__c WHERE Status__c = 'Pending'
+        ]);
+    }
